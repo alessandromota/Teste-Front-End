@@ -1,0 +1,496 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap");
+
+$font-base: Arial, sans-serif;
+$font-poppins: "Poppins", sans-serif;
+$font-axiforma: "Axiforma", sans-serif;
+
+$bg-page: #f1f1f1;
+$black: #000000;
+$white: #ffffff;
+$accent-green: #34cb2e;
+$accent-green-hover: #2ab52a;
+$muted: #909090;
+$input-bg: #eee;
+
+$bp-3cards: 1315px;
+
+$container-max: 1285px;
+$card-radius: 6px;
+$btn-radius: 4px;
+$modal-radius: 12px;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: $font-base;
+}
+
+body {
+  background: $bg-page;
+}
+
+.topbar {
+  background: $black;
+  color: $white;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  font-family: $font-poppins;
+  letter-spacing: 4.8px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 25px 0;
+  max-width: $container-max;
+  margin: 0 auto;
+  height: 100px;
+
+  @media (max-width: $bp-3cards) {
+    margin: 0 20px;
+  }
+
+  @media (max-width: 600px) {
+    flex-wrap: wrap;
+    gap: 15px;
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+
+    img {
+      width: 192px;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      img {
+        width: 120px;
+      }
+    }
+
+    span {
+      font-weight: normal;
+      color: gray;
+    }
+  }
+
+  .search-box {
+    display: flex;
+    width: 50%;
+    gap: 6px;
+    height: 45px;
+
+    @media (max-width: 600px) {
+      width: 100%;
+    }
+
+    input {
+      flex: 6;
+      padding: 12px;
+      border: none;
+      background: $input-bg;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: $font-poppins;
+
+      @media (max-width: 600px) {
+        font-size: 10px;
+      }
+
+      &::placeholder {
+        font-size: 12px;
+        font-family: $font-poppins;
+        color: #777;
+
+        @media (max-width: 768px) {
+          font-size: 10px;
+        }
+      }
+    }
+
+    button {
+      flex: 1;
+      background: $accent-green;
+      border: none;
+      padding: 12px 25px;
+      cursor: pointer;
+      font: normal normal bold 14px/12px Poppins;
+      border-radius: 5px;
+    }
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+
+    a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: black;
+    }
+
+    @media (max-width: 1024px) {
+      span {
+        display: none;
+      }
+    }
+
+    .has-dropdown {
+      position: relative;
+
+      .item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        span {
+          font-size: 12px;
+          font-family: $font-poppins;
+        }
+      }
+
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        background: $white;
+        width: 177px;
+        padding: 20px;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        opacity: 0;
+        visibility: hidden;
+
+        left: 50%;
+        transform: translate(
+          -50%,
+          10px
+        ); 
+
+        transition: 0.2s ease;
+        z-index: 100;
+
+        button {
+          border: none;
+          font: normal normal 800 13px/15px Poppins;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+
+        &.login-dropdown {
+
+          button {
+            padding: 12px 25px;
+          }
+
+          .login-button {
+            background-color: $accent-green;
+          }
+
+          p {
+            text-align: center;
+            font: normal normal 12px Poppins;
+          }
+
+          .register-button {
+            background-color: $black;
+            color: $white;
+          }
+        }
+
+        &.service-dropdown {
+          gap: 15px;
+
+          p {
+            font: normal normal 500 12px Poppins;
+            text-align: left;
+          }
+
+          button {
+            background: $accent-green;
+            color: $black;
+            padding: 10px 15px;
+          }
+        }
+      }
+
+      &:hover {
+        .dropdown {
+          opacity: 1;
+          visibility: visible;
+          transform: translate(-50%, 0);
+        }
+      }
+    }
+
+    .menu-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: black;
+      font-family: $font-poppins;
+
+      img {
+        width: 24px;
+        height: 23px;
+      }
+
+      span {
+        font-size: 12px;
+        font-family: $font-poppins;
+      }
+    }
+  }
+}
+
+.hero {
+  img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(60%);
+  }
+}
+
+.container {
+  max-width: $container-max;
+  margin: 60px auto;
+
+  @media (max-width: $bp-3cards) {
+    margin: 60px 25px;
+  }
+}
+
+.titulo {
+  font: normal normal 800 30px/30px Poppins;
+  margin-bottom: 30px;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+
+  .swiper {
+    width: 100%;
+    padding: 15px 0; 
+  }
+
+  .arrow {
+    border: none;
+    background: $black;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 25px;
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+
+    img {
+      width: 14px;
+    }
+
+    &.left {
+      left: -15px;
+    }
+    &.right {
+      right: -15px;
+    }
+  }
+
+  .card {
+    border: none;
+    border-radius: $card-radius;
+    background: $white;
+    padding: 25px;
+
+    min-height: 500px;
+    height: auto; 
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      margin: 0 auto;
+    }
+
+    .card-info {
+      padding: 25px 0 0 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    p {
+      margin-bottom: 15px;
+      text-align: center;
+      font: normal normal bold 13px/17px Poppins;
+    }
+
+    .preco-antigo {
+      display: block;
+      color: $muted;
+      text-decoration: line-through;
+      margin-bottom: 4px;
+      font: normal normal normal 12px/12px Poppins;
+    }
+
+    .preco {
+      display: block;
+      color: $accent-green;
+      font: normal normal bold 20px/20px Poppins;
+      margin-bottom: 4px;
+    }
+
+    .parcelas {
+      display: block;
+      color: $muted;
+      margin-bottom: 25px;
+      font: normal normal normal 12px/12px Poppins;
+    }
+
+    .cta {
+      background: $accent-green;
+      color: $black;
+      border: none;
+      padding: 15px;
+      width: 180px;
+      border-radius: $btn-radius;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: auto;
+      text-align: center;
+      font: normal normal bold 13px/17px Poppins;
+      align-self: center;
+
+      &:hover {
+        background: $accent-green-hover;
+      }
+    }
+  }
+}
+
+.mosaico {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 80px 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  .banner {
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.footer {
+  background: $black;
+  padding: 30px 0px;
+  justify-content: center;
+  justify-items: center;
+
+  .content {
+    color: $white;
+    text-align: left;
+    font: normal normal normal 12px/20px $font-axiforma;
+    letter-spacing: -0.3px;
+    display: flex;
+    gap: 46px;
+    background-color: transparent;
+    max-width: $container-max;
+
+    @media (max-width: $bp-3cards) {
+      margin: 0 20px;
+    }
+  }
+
+  .logo {
+    align-content: center;
+
+    @media (max-width: 768px) {
+      img {
+        width: 120px;
+      }
+    }
+  }
+}
+
+.payment {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 50px auto;
+  justify-items: center;
+
+  p {
+    font: normal normal bold 15px/15px Poppins;
+    color: $accent-green;
+  }
+}
+
+.modal {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.2s ease;
+  z-index: 1000;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-box {
+    background: $white;
+    padding: 24px;
+    border-radius: $modal-radius;
+    text-align: center;
+    width: min(90%, 320px);
+    transform: scale(0.9);
+    transition: 0.2s ease;
+  }
+
+  .modal-box button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: $black;
+    color: $white;
+    cursor: pointer;
+  }
+}

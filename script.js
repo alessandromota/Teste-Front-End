@@ -1,5 +1,4 @@
 $(document).ready(function () {
-
   $(document).on("click", ".cta", function () {
     $("#modal").addClass("active");
   });
@@ -10,34 +9,44 @@ $(document).ready(function () {
     }
   });
 
-  let $cloneSection = $("#vitrine-original").clone();
-
-  $cloneSection.attr("id", "vitrine-clone");
-
-  $cloneSection.find(".arrow.right").attr("id", "next-clone");
-  $cloneSection.find(".arrow.left").attr("id", "prev-clone");
-
-  $cloneSection.find(".carousel-track").attr("id", "carousel-track-clone");
-
-  let $tituloClone = $(
-    '<h2 class="titulo" style="margin-top: 50px;">Vitrine de produtos da Agrada Digital</h2>',
-  );
-
-  $(".mosaico").after($tituloClone, $cloneSection);
-
-  function setupCarousel($track, $nextBtn, $prevBtn) {
-    if ($track.length === 0) return;
-
-    $prevBtn.on("click", function () {
-      $track.append($track.children().first());
-    });
-
-    $nextBtn.on("click", function () {
-      $track.prepend($track.children().last());
-    });
+  if ($("#vitrine-clone").length === 0) {
+    let $cloneSection = $("#vitrine-original").clone();
+    $cloneSection.attr("id", "vitrine-clone");
+    let $tituloClone = $(
+      '<h2 class="titulo" style="margin-top: 50px;">Vitrine de produtos da Agrada Digital</h2>',
+    );
+    $(".mosaico").after($tituloClone, $cloneSection);
   }
 
-  setupCarousel($("#carousel-track"), $("#next"), $("#prev"));
+  $(".carousel").each(function () {
+    const swiperContainer = $(this).find(".swiper")[0];
+    const $swiperWrapper = $(this).find(".swiper-wrapper");
+    const $slides = $swiperWrapper.find(".swiper-slide");
 
-  setupCarousel($("#carousel-track-clone"), $("#next-clone"), $("#prev-clone"));
+    const btnNext = $(this).find(".next-btn")[0];
+    const btnPrev = $(this).find(".prev-btn")[0];
+
+    if ($slides.length <= 4) {
+      $slides.clone().appendTo($swiperWrapper);
+    }
+
+    new Swiper(swiperContainer, {
+      loop: true,
+      spaceBetween: 10,
+      observer: true,
+      observeParents: true,
+
+      navigation: {
+        nextEl: btnNext,
+        prevEl: btnPrev,
+      },
+
+      breakpoints: {
+        0: { slidesPerView: 1.2 },
+        600: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+        1315: { slidesPerView: 4 },
+      },
+    });
+  });
 });

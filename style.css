@@ -1,5 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap");
-
 * {
   margin: 0;
   padding: 0;
@@ -12,8 +11,8 @@ body {
 }
 
 .topbar {
-  background: black;
-  color: white;
+  background: #000000;
+  color: #ffffff;
   text-align: center;
   padding: 10px;
   font-size: 12px;
@@ -25,36 +24,54 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 20px 0;
+  padding: 25px 0;
   max-width: 1285px;
   margin: 0 auto;
   height: 100px;
 }
-
-.logo {
+@media (max-width: 1315px) {
+  .header {
+    margin: 0 20px;
+  }
+}
+@media (max-width: 600px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 15px;
+    height: auto;
+    padding: 10px 0;
+  }
+}
+.header .logo {
   font-size: 28px;
   font-weight: bold;
 }
-
-.logo img {
+.header .logo img {
   width: 192px;
   height: auto;
   display: block;
 }
-
-.logo span {
+@media (max-width: 768px) {
+  .header .logo img {
+    width: 120px;
+  }
+}
+.header .logo span {
   font-weight: normal;
   color: gray;
 }
-
-.search-box {
+.header .search-box {
   display: flex;
   width: 50%;
   gap: 6px;
   height: 45px;
 }
-
-.search-box input {
+@media (max-width: 600px) {
+  .header .search-box {
+    width: 100%;
+  }
+}
+.header .search-box input {
   flex: 6;
   padding: 12px;
   border: none;
@@ -63,14 +80,22 @@ body {
   font-size: 12px;
   font-family: "Poppins", sans-serif;
 }
-
-.search-box input::placeholder {
+@media (max-width: 600px) {
+  .header .search-box input {
+    font-size: 10px;
+  }
+}
+.header .search-box input::placeholder {
   font-size: 12px;
   font-family: "Poppins", sans-serif;
   color: #777;
 }
-
-.search-box button {
+@media (max-width: 768px) {
+  .header .search-box input::placeholder {
+    font-size: 10px;
+  }
+}
+.header .search-box button {
   flex: 1;
   background: #34cb2e;
   border: none;
@@ -79,30 +104,87 @@ body {
   font: normal normal bold 14px/12px Poppins;
   border-radius: 5px;
 }
-
-.menu {
+.header .menu {
   display: flex;
   align-items: center;
 }
-
-.menu a {
+.header .menu a {
   margin-left: 20px;
   text-decoration: none;
   color: black;
-  font-size: 14px;
 }
-
-.has-dropdown {
+@media (max-width: 1024px) {
+  .header .menu span {
+    display: none;
+  }
+}
+.header .menu .has-dropdown {
   position: relative;
 }
-
-.has-dropdown .item {
+.header .menu .has-dropdown .item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-
-.menu-item {
+.header .menu .has-dropdown .item span {
+  font-size: 12px;
+  font-family: "Poppins", sans-serif;
+}
+.header .menu .has-dropdown .dropdown {
+  position: absolute;
+  top: 100%;
+  background: #ffffff;
+  width: 177px;
+  padding: 20px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  transition: 0.2s ease;
+  z-index: 100;
+}
+.header .menu .has-dropdown .dropdown button {
+  border: none;
+  font: normal normal 800 13px/15px Poppins;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.header .menu .has-dropdown .dropdown.login-dropdown button {
+  padding: 12px 25px;
+}
+.header .menu .has-dropdown .dropdown.login-dropdown .login-button {
+  background-color: #34cb2e;
+}
+.header .menu .has-dropdown .dropdown.login-dropdown p {
+  text-align: center;
+  font: normal normal 12px Poppins;
+}
+.header .menu .has-dropdown .dropdown.login-dropdown .register-button {
+  background-color: #000000;
+  color: #ffffff;
+}
+.header .menu .has-dropdown .dropdown.service-dropdown {
+  gap: 15px;
+}
+.header .menu .has-dropdown .dropdown.service-dropdown p {
+  font: normal normal 500 12px Poppins;
+  text-align: left;
+}
+.header .menu .has-dropdown .dropdown.service-dropdown button {
+  background: #34cb2e;
+  color: #000000;
+  padding: 10px 15px;
+}
+.header .menu .has-dropdown:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.header .menu .menu-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -110,81 +192,11 @@ body {
   color: black;
   font-family: "Poppins", sans-serif;
 }
-
-.dropdown {
-  position: absolute;
-  top: 100%;
-
-  background: #ffffff;
-  width: 177px;
-  padding: 20px;
-  border-radius: 5px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: 0.2s ease;
-  z-index: 100;
-}
-
-.login-dropdown {
-  right: -50%;
-}
-
-.dropdown button {
-  border: none;
-  padding: 12px 25px;
-  cursor: pointer;
-  font: normal normal 800 13px/15px Poppins;
-  border-radius: 5px;
-}
-
-.dropdown .login-button {
-  background-color: #34cb2e;
-}
-
-.dropdown p {
-  text-align: center;
-  font: normal normal 12px/13px Poppins;
-}
-
-.dropdown .register-button {
-  background-color: #000000;
-  color: #ffffff;
-}
-
-.service-dropdown {
-  gap: 15px;
-}
-
-.service-dropdown p {
-  font: normal normal 500 12px/13px Poppins;
-  text-align: left;
-}
-
-.service-dropdown button {
-  background: #34cb2e;
-  color: #000000;
-  padding: 10px 15px;
-  font: normal normal 800 13px/15px Poppins;
-}
-
-.has-dropdown:hover .dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.menu-item img {
+.header .menu .menu-item img {
   width: 24px;
   height: 23px;
 }
-
-.menu-item span {
+.header .menu .menu-item span {
   font-size: 12px;
   font-family: "Poppins", sans-serif;
 }
@@ -200,6 +212,11 @@ body {
   max-width: 1285px;
   margin: 60px auto;
 }
+@media (max-width: 1315px) {
+  .container {
+    margin: 60px 25px;
+  }
+}
 
 .titulo {
   font: normal normal 800 30px/30px Poppins;
@@ -212,26 +229,11 @@ body {
   position: relative;
   width: 100%;
 }
-
-.carousel-window {
-  overflow: hidden;
+.carousel .swiper {
   width: 100%;
-}
-
-.carousel-track {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
   padding: 15px 0;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
-
-.carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.arrow {
+.carousel .arrow {
   border: none;
   background: #000000;
   border-radius: 4px;
@@ -246,39 +248,33 @@ body {
   top: 50%;
   transform: translateY(-50%);
 }
-
-.arrow img {
+.carousel .arrow img {
   width: 14px;
 }
-
-.arrow.left {
+.carousel .arrow.left {
   left: -15px;
 }
-.arrow.right {
+.carousel .arrow.right {
   right: -15px;
 }
-
-.card {
+.carousel .card {
   border: none;
   border-radius: 6px;
   background: #ffffff;
   padding: 25px;
-
-  flex: 0 0 calc((100% - 30px) / 4);
   min-height: 500px;
-
+  height: auto;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-
-.card img {
+.carousel .card img {
   width: 250px;
   height: 250px;
   object-fit: cover;
+  margin: 0 auto;
 }
-
-.card-info {
+.carousel .card .card-info {
   padding: 25px 0 0 0;
   text-align: center;
   display: flex;
@@ -286,36 +282,31 @@ body {
   flex-grow: 1;
   justify-content: space-between;
 }
-
-.card p {
+.carousel .card p {
   margin-bottom: 15px;
   text-align: center;
   font: normal normal bold 13px/17px Poppins;
 }
-
-.preco-antigo {
+.carousel .card .preco-antigo {
   display: block;
   color: #909090;
   text-decoration: line-through;
   margin-bottom: 4px;
   font: normal normal normal 12px/12px Poppins;
 }
-
-.preco {
+.carousel .card .preco {
   display: block;
   color: #34cb2e;
   font: normal normal bold 20px/20px Poppins;
   margin-bottom: 4px;
 }
-
-.parcelas {
+.carousel .card .parcelas {
   display: block;
   color: #909090;
   margin-bottom: 25px;
   font: normal normal normal 12px/12px Poppins;
 }
-
-.cta {
+.carousel .card .cta {
   background: #34cb2e;
   color: #000000;
   border: none;
@@ -329,8 +320,7 @@ body {
   font: normal normal bold 13px/17px Poppins;
   align-self: center;
 }
-
-.cta:hover {
+.carousel .card .cta:hover {
   background: #2ab52a;
 }
 
@@ -340,77 +330,48 @@ body {
   gap: 10px;
   margin: 80px 0;
 }
-
-.banner {
+@media (max-width: 768px) {
+  .mosaico {
+    grid-template-columns: 1fr;
+  }
+}
+.mosaico .banner {
   overflow: hidden;
 }
-.banner img {
+.mosaico .banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* @media (max-width: 1350px) {
-  .container {
-    margin: 60px 30px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .card {
-    flex: 0 0 calc((100% - 20px) / 3);
-  }
-}
-
-@media (max-width: 768px) {
-  .card {
-    flex: 0 0 calc((100% - 10px) / 2);
-  }
-}
-
-@media (max-width: 600px) {
-  .menu,
-  .search-box {
-    display: none;
-  }
-
-  .carousel-track {
-    padding: 15px 20px;
-  }
-
-  .card {
-    flex: 0 0 280px;
-  }
-
-  .arrow {
-    display: none;
-  }
-
-  .mosaico {
-    grid-template-columns: 1fr;
-  }
-} */
-
 .footer {
-  background: black;
+  background: #000000;
   padding: 30px 0px;
   justify-content: center;
   justify-items: center;
 }
-
 .footer .content {
-  color: white;
+  color: #ffffff;
   text-align: left;
-  font: normal normal normal 12px/20px Axiforma;
+  font: normal normal normal 12px/20px "Axiforma", sans-serif;
   letter-spacing: -0.3px;
   display: flex;
   gap: 46px;
   background-color: transparent;
   max-width: 1285px;
 }
-
+@media (max-width: 1315px) {
+  .footer .content {
+    margin: 0 20px;
+  }
+}
 .footer .logo {
   align-content: center;
+}
+@media (max-width: 768px) {
+  .footer .logo img {
+    width: 120px;
+  }
 }
 
 .payment {
@@ -420,7 +381,6 @@ body {
   margin: 50px auto;
   justify-items: center;
 }
-
 .payment p {
   font: normal normal bold 15px/15px Poppins;
   color: #34cb2e;
@@ -431,40 +391,33 @@ body {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
-
   justify-content: center;
   align-items: center;
-
   opacity: 0;
   visibility: hidden;
   transition: 0.2s ease;
+  z-index: 1000;
 }
-
 .modal.active {
   opacity: 1;
   visibility: visible;
 }
-
-.modal-box {
-  background: white;
+.modal .modal-box {
+  background: #ffffff;
   padding: 24px;
   border-radius: 12px;
   text-align: center;
-
   width: min(90%, 320px);
   transform: scale(0.9);
   transition: 0.2s ease;
 }
-
-.modal-box .mmodal.active & {
-  transform: scale(1);
-}
-
-.modal-box button {
+.modal .modal-box button {
   margin-top: 15px;
   padding: 10px 20px;
   border: none;
-  background: black;
-  color: white;
+  background: #000000;
+  color: #ffffff;
   cursor: pointer;
 }
+
+/*# sourceMappingURL=style.css.map */
